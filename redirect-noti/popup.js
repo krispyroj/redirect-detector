@@ -20,19 +20,20 @@ function render(records) {
 
   for (const record of records) {
     const item = document.createElement("li");
-    const time = new Date(record.detectedAt).toLocaleString("th-TH", {
-      dateStyle: "short",
+    const time = new Date(record.detectedAt).toLocaleString("en", {
+      dateStyle: "medium",
       timeStyle: "medium"
     });
+    const hopCount = record.hops.length;
 
     item.append(
       itemText("time", time),
-      itemText("label", "ลิงก์ที่กด"),
+      itemText("label", "Clicked URL"),
       itemText("url", record.initialUrl),
       itemText("arrow", "↓"),
-      itemText("label", "ปลายทางหลัง redirect"),
+      itemText("label", "Destination URL"),
       itemText("url", record.finalUrl),
-      itemText("hop-count", `จำนวน redirect: ${record.hops.length}`)
+      itemText("hop-count", `${hopCount} ${hopCount === 1 ? "redirect" : "redirects"}`)
     );
     historyElement.append(item);
   }

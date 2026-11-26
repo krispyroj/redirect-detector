@@ -35,6 +35,7 @@ function displayRedirectAlert(record) {
 
   const host = document.createElement("div");
   host.id = "link-redirect-notifier-host";
+  host.lang = "en";
   host.setAttribute("role", "alert");
   const shadow = host.attachShadow({ mode: "open" });
 
@@ -65,16 +66,16 @@ function displayRedirectAlert(record) {
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "×";
-  close.title = "ปิด";
-  close.setAttribute("aria-label", "ปิดการแจ้งเตือน");
+  close.title = "Close";
+  close.setAttribute("aria-label", "Dismiss redirect alert");
   close.addEventListener("click", () => host.remove());
 
   const heading = document.createElement("h2");
-  heading.textContent = "ตรวจพบการเปลี่ยนเส้นทางลิงก์";
+  heading.textContent = "Redirect detected";
 
   const fromLabel = document.createElement("div");
   fromLabel.className = "label";
-  fromLabel.textContent = "ลิงก์ที่กด";
+  fromLabel.textContent = "Clicked URL";
   const fromUrl = document.createElement("div");
   fromUrl.className = "url";
   fromUrl.textContent = record.initialUrl;
@@ -85,14 +86,15 @@ function displayRedirectAlert(record) {
 
   const toLabel = document.createElement("div");
   toLabel.className = "label";
-  toLabel.textContent = "ปลายทางหลัง redirect";
+  toLabel.textContent = "Destination URL";
   const toUrl = document.createElement("div");
   toUrl.className = "url";
   toUrl.textContent = record.finalUrl;
 
   const detail = document.createElement("div");
   detail.className = "detail";
-  detail.textContent = `พบ ${record.hops.length} ขั้นของการเปลี่ยนเส้นทาง`;
+  const hopCount = record.hops.length;
+  detail.textContent = `${hopCount} ${hopCount === 1 ? "redirect" : "redirects"} detected`;
 
   card.append(close, heading, fromLabel, fromUrl, arrow, toLabel, toUrl, detail);
   shadow.append(style, card);

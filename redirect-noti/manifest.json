@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Link Redirect Notifier",
-  "version": "1.2.0",
-  "description": "แจ้งเตือนเมื่อคลิกลิงก์แล้วมีการเปลี่ยนเส้นทาง",
+  "version": "1.2.1",
+  "description": "Get an alert when a link you click redirects to a different URL.",
   "permissions": ["alarms", "storage", "tabs", "webNavigation", "webRequest"],
   "host_permissions": ["<all_urls>"],
   "background": {
@@ -28,7 +28,7 @@
       "24": "icons/icon-24.png",
       "32": "icons/icon-32.png"
     },
-    "default_title": "ประวัติการเปลี่ยนเส้นทาง",
+    "default_title": "Redirect history",
     "default_popup": "popup.html"
   }
 }

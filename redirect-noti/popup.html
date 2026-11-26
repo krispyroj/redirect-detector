@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ประวัติ Redirect</title>
+    <title>Redirect history</title>
     <link rel="icon" href="icons/icon-16.png" type="image/png">
     <link rel="stylesheet" href="popup.css">
   </head>
@@ -11,24 +11,24 @@
     <main>
       <header>
         <div>
-          <h1>ประวัติ Redirect</h1>
-          <p>รายการล่าสุดจากลิงก์ที่คุณคลิก</p>
+          <h1>Redirect history</h1>
+          <p>Recent redirects from links you clicked</p>
         </div>
-        <button id="clear" type="button" disabled hidden>ล้างประวัติ</button>
+        <button id="clear" type="button" disabled hidden>Clear history</button>
       </header>
       <div class="retention-setting">
-        <label for="retention">ล้างประวัติอัตโนมัติ</label>
+        <label for="retention">Clear history automatically</label>
         <select id="retention" disabled>
-          <option value="manual">ล้างด้วยตนเอง</option>
-          <option value="1-day">หลัง 1 วัน</option>
-          <option value="7-days">หลัง 7 วัน</option>
-          <option value="30-days">หลัง 30 วัน</option>
-          <option value="3-months">หลัง 3 เดือน</option>
-          <option value="1-year">หลัง 1 ปี</option>
+          <option value="manual">Manually</option>
+          <option value="1-day">After 1 day</option>
+          <option value="7-days">After 7 days</option>
+          <option value="30-days">After 30 days</option>
+          <option value="3-months">After 3 months</option>
+          <option value="1-year">After 1 year</option>
         </select>
       </div>
-      <p id="history-error" role="alert" hidden>จัดการประวัติไม่สำเร็จ ลองอีกครั้งหรือเปิดหน้าประวัติใหม่</p>
-      <p id="empty" hidden>ยังไม่พบการเปลี่ยนเส้นทาง</p>
+      <p id="history-error" role="alert" hidden>Could not update history. Try again or reopen the popup.</p>
+      <p id="empty" hidden>No redirects detected yet.</p>
       <ol id="history"></ol>
     </main>
     <script src="popup.js"></script>
